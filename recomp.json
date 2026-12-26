@@ -6,10 +6,6 @@
   "env_prefix": "GODOFWAR",
   "modules": [
     {
-      "name": "libscepad",
-      "file": "libScePad.dll"
-    },
-    {
       "name": "libscejobmanager",
       "file": "libSceJobManager.dll"
     },

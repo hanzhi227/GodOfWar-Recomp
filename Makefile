@@ -9,8 +9,11 @@ GAME_EXE  = orig.exe
 # the game's Direct3D 11 goes to Metal through DXMT (make dxmt, once, before the first build)
 D3D11_BACKEND = dxmt
 DXMT_LLVM_DIR = $(FW)/dxmt/external/llvm-15-release
+# the game's DLSS setting, drawn by MetalFX (rt_game.ngx_functions in src/game.c)
+DXMT_NVNGX = 1
 APP_NAME  = GodofWar
 APP_DISPLAY = God of War
+APP_FLAGS = --game-mode
 BUNDLE_ID = com.example.god-of-war-recomp
 GAME_SRC  = src/game.c
 NATIVE    = native.txt
@@ -21,7 +24,11 @@ RECOMP_AVX = 1
 -include modules.mk
 # the movie decoder's inner loops, without x86's memory order: the 4K intro is too slow with it
 bink2w64_OPTS += --plain-memory bink_plain_memory.txt
+# libScePad on macOS' GameController instead of the game's DLL, which finds no controllers without Windows' HID
+FW_OPTIONAL = scepad
 include $(FW)/win64/win64.mk
+# without it the linker marks the app as needing the macOS it was built on
+LDFLAGS += -mmacosx-version-min=$(MACOS_MIN)
 
 # Bink's XAudio2 2.8 backend plays the movies' sound (patches.txt)
 $(BUILD)/fw/xaudio2.o: CFLAGS += -DRT_XAUDIO2_8

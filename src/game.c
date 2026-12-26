@@ -18,9 +18,21 @@ const RtGame rt_game = {
     // checks with Steam that the player owns the game instead
     .entry = 0x1403ec680,
     .steam_require_ownership = 1,
+    // Steam syncs Saved Games\God of War\<account number>\*.sav, one file; off until GODOFWAR_STEAM_SAVES=1
+    .auto_cloud_folder = "God of War",
+    .auto_cloud_account_save = "game.sav",
+    // Two saves without progress (the game opens on "Select difficulty"), one written by this port and one by the
+    // Windows game, had 110 and 111 bytes that aren't zero, the last at 0x106 of 32 MB. Rounded up to 512; the format
+    // isn't known and no save with progress was compared, so this warns the player and never picks or replaces a save
+    .auto_cloud_unstarted_size = 0x200,
     .tls_callbacks = 1,
     .windows_env = 1,
     .win32_cursors = 1,
+    .borderless_fullscreen_space = 1,   // DisplayMode=Borderless; Game Mode needs it
     .exit_thread_signals_handle = 1,
     .decommit_within_host_pages = 1,
+    // DLSS on MetalFX (DXMT_NVNGX in the Makefile): where the NGX library linked into GoW.exe keeps nvngx.dll's functions
+    .ngx_functions = 0x14120e600,
+    // the game expects to turn barriers off through NVAPI or AGS; DXVK's settings for it do the same
+    .dxmt_options = "d3d11.relaxedBarriers=True;d3d11.pipelinePrewarm=True",
 };
