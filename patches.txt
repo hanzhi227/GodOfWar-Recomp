@@ -1,0 +1,7 @@
+# Guest instructions replaced by C: "address C code" per line, using C.<register> names.
+# Example: make an instruction load a different constant
+# 140001234 C.rbx = 0x140567890ull;
+# Movies play their sound through Bink's XAudio2 2.8 backend instead of DirectSound, which the runtime doesn't have:
+# BinkSetSoundSystem gets BinkOpenXAudio28 (its address in the translated bink2w64) in place of BinkOpenDirectSound.
+14041bb15 C.rcx = 0x160228d00ull;
+14068312c C.rcx = 0x160228d00ull;

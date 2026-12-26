@@ -1,0 +1,29 @@
+{
+  "name": "GodofWar-Recomp",
+  "target": "win64",
+  "game_folder": "GodOfWar",
+  "game_file": "GoW.exe",
+  "env_prefix": "GODOFWAR",
+  "modules": [
+    {
+      "name": "libscepad",
+      "file": "libScePad.dll"
+    },
+    {
+      "name": "libscejobmanager",
+      "file": "libSceJobManager.dll"
+    },
+    {
+      "name": "bink2w64",
+      "file": "bink2w64.dll"
+    },
+    {
+      "name": "libscegnm",
+      "file": "libSceGnm.dll"
+    },
+    {
+      "name": "libscegpuaddress",
+      "file": "libSceGpuAddress.dll"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Functions of bink2w64.dll translated without x86's memory order (--plain-memory, framework/docs/how-it-works.md).
+# They decode one slice of a movie frame, on memory no other thread touches meanwhile: everything 1602269e0 (a slice's
+# rows) calls. Its caller 160227b70 keeps the order. With it the PlayStation Studios intro (4K) decodes at 20 fps, and
+# Bink cuts the sound to catch up. The addresses are for the DLL at 160200000 (modules.mk).
+1602136d0
+160213b80
+160213d20
+160215090
+160215220
+1602156e0
+160215d50
+160215f70
+160216070
+1602236b0
+160223b10
+160223e70
+1602269e0
+1602349a0
+160238a40
