@@ -20,6 +20,8 @@ NATIVE    = native.txt
 PATCHES   = patches.txt
 # the game has a few AVX instructions: they are translated, but CPUID keeps reporting no AVX (rt_game.cpu_avx2)
 RECOMP_AVX = 1
+# calls and returns store only the registers something reads: 3 to 5% less CPU in game (needs `make gen` when changed)
+RECOMP_LIVE_REGS = 1
 # the game's DLLs that are translated with it: written by `recomp modules`
 -include modules.mk
 # the movie decoder's inner loops, without x86's memory order: the 4K intro is too slow with it
