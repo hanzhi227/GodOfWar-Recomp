@@ -5,3 +5,10 @@
 # BinkSetSoundSystem gets BinkOpenXAudio28 (its address in the translated bink2w64) in place of BinkOpenDirectSound.
 14041bb15 C.rcx = 0x160228d00ull;
 14068312c C.rcx = 0x160228d00ull;
+# The frame rate limit (FPSLimit): both copies of its loop spin until the elapsed milliseconds (xmm0) reach the wait
+# (xmm9, xmm6), a whole core at 60 fps. The pause in each sleeps through most of it instead.
+140409d90 rt_sleep_before_spin(C.xmm[9].f[0] - C.xmm[0].f[0]);
+140409f20 rt_sleep_before_spin(C.xmm[6].f[0] - C.xmm[0].f[0]);
+# A job worker with nothing to do polls for a job 4000 times before it blocks. After 500 instead, a frame takes 10 to 18%
+# fewer CPU cycles and the frame rate is the same.
+140b33b30 C.rdx = 500;
