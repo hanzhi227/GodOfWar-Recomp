@@ -15,7 +15,8 @@ The opening plays, from the axe scene to the boat, with HDR on or off. Later are
 untested. A DualShock 4 is recognized; playing with one is untested, as are the DualSense and Bluetooth.
 
 The game's DLSS setting works, drawn by Apple's MetalFX. Its sharpness slider has no effect. In Borderless mode the app
-is full screen and macOS turns Game Mode on. The first run stutters while the game's shaders are compiled for your Mac;
+is full screen and macOS turns Game Mode on; it draws at 1920x1080 on the main display (`RT_DESKTOP=WxH` in the
+environment sets another size). The first run stutters while the game's shaders are compiled for your Mac;
 later runs build them before they are needed, from a record of the ones used.
 
 Average frames per second on an M5 Pro (16 GPU cores) at 3024x1890, FSR Performance, HDR off, against the Windows game

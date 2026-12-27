@@ -1,6 +1,7 @@
 // God of War on Recomp-Framework's win64 target: the game's settings (see framework/win64/runtime/game.h). Every name
 // the runtime needs for this game comes from here.
 #include "game.h"
+#include <stdlib.h>
 
 const RtGame rt_game = {
     .name = "God of War",
@@ -36,3 +37,9 @@ const RtGame rt_game = {
     // the game expects to turn barriers off through NVAPI or AGS; DXVK's settings for it do the same
     .dxmt_options = "d3d11.relaxedBarriers=True;d3d11.pipelinePrewarm=True",
 };
+
+// Full screen draws at 1080p and macOS scales it up: a MacBook's own size costs four times the pixels. RT_DESKTOP=WxH
+// in the environment sets another size
+__attribute__((constructor)) static void lock_1080p(void) {
+    setenv("RT_DESKTOP", "1920x1080", 0);
+}
